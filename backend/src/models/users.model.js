@@ -1,0 +1,55 @@
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.model(
+  {
+    fullName: {
+      type: String,
+      required: [true, "Fullname is required"],
+      trim: true,
+    },
+    email: {
+      type: String,
+      required: [true, "Email is required"],
+      index: true,
+      unique: true,
+      trim: true,
+      lowercase: true,
+    },
+    password: {
+      type: String,
+      required: [true, "Password is required"],
+      select: false,
+      trim: true,
+    },
+    refreshToken: {
+      type: String,
+      select: false,
+    },
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+    verificationToken: {
+      type: String,
+    },
+    verificationTokenExpiry: {
+      type: Date,
+    },
+    resetPasswordToken: {
+      type: String,
+    },
+    resetPasswordTokenExpiry: {
+      type: Date,
+    },
+    role: {
+      type: String,
+      enum: ["user", "admin", "developer"],
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+const userModel = mongoose.models.User || mongoose.model("User", userSchema);
+export default userModel;
