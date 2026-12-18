@@ -55,7 +55,9 @@ const loginUser = asyncHandler(async (req, res) => {
 
   const isPasswordMatch = await user.comparePassword(password);
 
-  if(!isPasswordMatch) {}
+  if (!isPasswordMatch) {
+    throw new ApiError(401, "incorrect email or password");
+  }
 
   const { accessToken, refreshToken } = generateAuthTokens(user);
 
@@ -70,7 +72,7 @@ const loginUser = asyncHandler(async (req, res) => {
     .status(201)
     .cookie("accessToken", accessToken, cookieOptions)
     .cookie("refreshToken", refreshToken, cookieOptions)
-    .json(new ApiResponse(201, user, "user has been registered successfully"));
+    .json(new ApiResponse(201, user, "user has been logged in successfully"));
 });
 
-export { registerUser };
+export { registerUser, loginUser };
