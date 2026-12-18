@@ -28,7 +28,7 @@ const registerUser = asyncHandler(async (req, res) => {
     password,
   });
 
-  const { accessToken, refreshToken } = generateAuthTokens(user);
+  const { accessToken, refreshToken } = await generateAuthTokens(user);
 
   const cookieOptions = {
     httpOnly: true,
@@ -59,7 +59,7 @@ const loginUser = asyncHandler(async (req, res) => {
     throw new ApiError(401, "incorrect email or password");
   }
 
-  const { accessToken, refreshToken } = generateAuthTokens(user);
+  const { accessToken, refreshToken } = await generateAuthTokens(user);
 
   const cookieOptions = {
     httpOnly: true,
