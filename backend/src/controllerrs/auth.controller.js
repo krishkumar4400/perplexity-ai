@@ -75,4 +75,10 @@ const loginUser = asyncHandler(async (req, res) => {
     .json(new ApiResponse(201, user, "user has been logged in successfully"));
 });
 
-export { registerUser, loginUser };
+const logoutUser = asyncHandler(async (req, res) => {
+  return res
+    .clearCookie("token")
+    .json(new ApiResponse(203, {}, "User has been logged out successfully"));
+});
+
+export { registerUser, loginUser, logoutUser };
