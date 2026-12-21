@@ -1,5 +1,13 @@
 import { Router } from "express";
-import { loginUser, registerUser } from "../controllerrs/auth.controller.js";
+import {
+  loginUser,
+  logoutUser,
+  registerUser,
+} from "../controllerrs/auth.controller.js";
+import {
+  authenticationMiddleware,
+  isAuthenticated,
+} from "../middlewares/auth.middleware.js";
 
 const authRouter = Router();
 
@@ -139,4 +147,14 @@ authRouter.post("/login", loginUser);
  *           description: User record returned by the endpoint.
  *           additionalProperties: true
  */
+
+authRouter.post(
+  "/logout",
+  authenticationMiddleware,
+  isAuthenticated,
+  logoutUser,
+);
+
+authRouter.get("/user", authenticationMiddleware, isAuthenticated);
+
 export default authRouter;
