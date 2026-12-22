@@ -1,5 +1,6 @@
 import chatModel from "../models/chats.model.js";
 import asyncHandler from "../utils/async-handler.js";
+import messageModel from "../models/messages.model.js";
 
 const generateChatTitle = async (prompt) => {
   return title;
