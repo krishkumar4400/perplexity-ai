@@ -2,6 +2,7 @@ import chatModel from "../models/chats.model.js";
 import asyncHandler from "../utils/async-handler.js";
 import messageModel from "../models/messages.model.js";
 import ApiResponse from "../utils/api-response.js";
+import ApiError from "../utils/api-error.js";
 
 const generateChatTitle = async (prompt) => {
   return title;
@@ -23,9 +24,34 @@ const sendMessage = asyncHandler(async (req, res) => {
   return res.status(201).json(new ApiResponse(201, chat, "response generated"));
 });
 
-const getUserChats = asyncHandler(async (req, res) => {});
+const getUserChats = asyncHandler(async (req, res) => {
+  const userId = req.body;
 
-const getChatById = asyncHandler(async (req, res) => {});
+  const chats = await chatModel.find({ userId });
+
+  if (!chats || chats.length == 0) {
+    throw new ApiError(404, "You don't have any chat");
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, chats, "Chats fetched successfully"));
+});
+
+const getChatById = asyncHandler(async (req, res) => {
+  const userId = req.body;
+  const { chatId } = req.params;
+
+  const chat = await chatModel.findOne({ _id: chatId, userId });
+
+  if (!chat) {
+    throw new ApiError(401, "unauthorized access");
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, chat, "Chat fetched successfully"));
+});
 
 const getChatMessage = asyncHandler(async (req, res) => {});
 
