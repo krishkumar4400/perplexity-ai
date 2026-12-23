@@ -17,3 +17,12 @@ const getChatMessage = asyncHandler(async (req, res) => {});
 const deleteChatById = asyncHandler(async (req, res) => {});
 
 const renameChat = asyncHandler(async (req, res) => {});
+
+export {
+  sendMessage,
+  getUserChats,
+  getChatById,
+  getChatMessage,
+  deleteChatById,
+  renameChat,
+};
