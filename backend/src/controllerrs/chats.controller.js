@@ -53,11 +53,34 @@ const getChatById = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, chat, "Chat fetched successfully"));
 });
 
-const getChatMessage = asyncHandler(async (req, res) => {});
+const getChatMessage = asyncHandler(async (req, res) => {
+  const { chatId } = req.params;
 
-const deleteChatById = asyncHandler(async (req, res) => {});
+  const messages = await messageModel.find({ chatId });
 
-const renameChat = asyncHandler(async (req, res) => {});
+  return res
+    .status(200)
+    .json(new ApiResponse(200, messages, "Messages retrived of the chat"));
+});
+
+const deleteChatById = asyncHandler(async (req, res) => {
+  const { chatId } = req.params;
+  const userId = req.userId;
+
+  const response = await chatModel.findOneAndDelete({ chatId, userId });
+
+  if (!response) {
+    throw new ApiError(403, "You are not allowed to delete this chat");
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, [], "chat has been deleted successfully"));
+});
+
+const renameChat = asyncHandler(async (req, res) => {
+  const {chatId} = req.params;
+});
 
 export {
   sendMessage,
