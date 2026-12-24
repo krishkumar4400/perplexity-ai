@@ -79,7 +79,24 @@ const deleteChatById = asyncHandler(async (req, res) => {
 });
 
 const renameChat = asyncHandler(async (req, res) => {
-  const {chatId} = req.params;
+  const { chatId } = req.params;
+  const userId = req.userId;
+  const { newName } = req.body;
+
+  const response = await chatModel.findOneAndUpdate(
+    { chatId, userId },
+    {
+      $set: {
+        title: newName,
+      },
+    },
+  );
+
+  if (!response) {
+    throw new ApiError(403, [], "You are not allowed to rename this chat");
+  }
+
+  return new ApiResponse(200, response, "Chat has been renamed successfully");
 });
 
 export {
