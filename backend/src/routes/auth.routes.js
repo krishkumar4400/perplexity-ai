@@ -8,6 +8,11 @@ import {
   authenticationMiddleware,
   isAuthenticated,
 } from "../middlewares/auth.middleware.js";
+import {
+  loginRequestVaidator,
+  registerRequestVaidator,
+} from "../validators/request.validator.js";
+import authValidator from "../middlewares/auth.validator.js";
 
 const authRouter = Router();
 
@@ -67,7 +72,12 @@ const authRouter = Router();
  *       '500':
  *         description: An unexpected server error occurred.
  */
-authRouter.post("/register", registerUser);
+authRouter.post(
+  "/register",
+  registerRequestVaidator,
+  authValidator,
+  registerUser,
+);
 
 /**
  * @openapi
@@ -121,7 +131,7 @@ authRouter.post("/register", registerUser);
  *       '500':
  *         description: An unexpected server error occurred.
  */
-authRouter.post("/login", loginUser);
+authRouter.post("/login", loginRequestVaidator, authValidator, loginUser);
 
 /**
  * @openapi
