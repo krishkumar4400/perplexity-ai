@@ -1,4 +1,4 @@
-import { body, validationResult } from "express-authValidator";
+import { validationResult } from "express-validator";
 
 const authValidator = (req, res) => {
   const response = validationResult(req);

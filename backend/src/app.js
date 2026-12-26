@@ -5,6 +5,7 @@ import swaggerJsdoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
 import { fileURLToPath } from "node:url";
 import authRouter from "./routes/auth.routes.js";
+import chatRouter from "./routes/chat.routes.js";
 
 const app = express();
 
@@ -19,7 +20,10 @@ const openApiSpec = swaggerJsdoc({
     servers: [{ url: "/" }],
   },
   apis: [
-    fileURLToPath(new URL("./routes/*.js", import.meta.url)).replaceAll("\\", "/"),
+    fileURLToPath(new URL("./routes/*.js", import.meta.url)).replaceAll(
+      "\\",
+      "/",
+    ),
   ],
 });
 
@@ -35,5 +39,11 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
  * See the OpenAPI operation documentation in `routes/auth.routes.js`.
  */
 app.use("/api/auth", authRouter);
+
+/**
+ * Chat endpoints are mounted under `/api/chat`.
+ * See the OpenAPI operation documentation in `routes/chat.routes.js`.
+ */
+app.use("/api/chats", chatRouter);
 
 export default app;

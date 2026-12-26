@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
-import asyncHandler from "../utils/async-handler";
-import ApiError from "../utils/api-error";
-import env from "../config/env";
+import asyncHandler from "../utils/async-handler.js";
+import ApiError from "../utils/api-error.js";
+import env from "../config/env.js";
 
 const authenticationMiddleware = asyncHandler(async (req, res, next) => {
   const { accessToken } = req.cookies;
