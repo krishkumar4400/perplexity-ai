@@ -1,0 +1,43 @@
+name: "ai-chat-application"
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: server
+    ports:
+      - "3000:3000"
+    depends_on:
+      redis-db:
+        condition: service_healthy
+    networks:
+      - ai-chat-app-networks
+
+  redis-db:
+    image: "redis-alpine"
+    volumes:
+      - redis-data:/data
+
+    networks:
+      - ai-chat-app-networks
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - server
+
+    networks:
+      - ai-chat-app-networks
+
+volumes:
+  redis-data:
+networks:
+  ai-chat-app-networks:
