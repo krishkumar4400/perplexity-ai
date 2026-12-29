@@ -1,10 +1,8 @@
+import { RouterProvider } from "react-router";
+import routes from "./routes.jsx";
 
 const App = () => {
-  return (
-    <div>
-      
-    </div>
-  )
-}
+  return <RouterProvider router={routes}></RouterProvider>;
+};
 
-export default App
+export default App;
